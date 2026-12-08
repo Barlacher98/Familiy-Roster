@@ -37,9 +37,9 @@ The app is plain HTML hosted free on GitHub Pages:
 
 1. Keep this repository **public**. It holds no roster data. GitHub Pages on a private repository needs a paid plan.
 2. Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Every push to `main` publishes to `https://<user>.github.io/family-roster/`.
+3. Every push to `main` publishes to `https://barlacher98.github.io/Familiy-Roster/`.
 
-If the repository name or GitHub user changes, update `FAM_APP` in the logbook's `index.html`.
+If the repository is renamed, update `FAM_APP` in the logbook's `index.html`.
 
 ## Files
 
