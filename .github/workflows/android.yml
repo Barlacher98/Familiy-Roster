@@ -20,6 +20,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Create the signing key on the first build
+        # The key file is protected by the secret password, so it is safe to keep in the repository.
+        run: |
+          if [ ! -f android/keystore/family.p12 ]; then
+            mkdir -p android/keystore
+            keytool -genkeypair -keystore android/keystore/family.p12 -storetype PKCS12 -storepass "$FAMILY_KEY_PASSWORD" -keypass "$FAMILY_KEY_PASSWORD" -alias family -keyalg RSA -keysize 2048 -validity 12000 -dname "CN=Family Roster"
+            git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add android/keystore/family.p12 && git commit -m "Signing key for the Android app (password is a repository secret)" && git push
+          fi
       - uses: gradle/actions/setup-gradle@v4
       - name: Build release APK
         working-directory: android

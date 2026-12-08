@@ -44,7 +44,7 @@ If the repository is renamed, update `FAM_APP` in the logbook's `index.html`.
 
 `android/` is a small app that shows this page full screen and opens `familyroster://open?r=<id>` links. It is built by `.github/workflows/android.yml` and published as **FamilyRoster.apk** under Releases ([latest](https://github.com/Barlacher98/Familiy-Roster/releases/latest/download/FamilyRoster.apk)). The page loads live, so changes to the web app reach the Android app without a new APK.
 
-Signing: `android/keystore/family.p12`, with its password in the repository secret `FAMILY_KEY_PASSWORD`. Never change the key or password, or installed apps can't update.
+Signing: choose a password and save it as the repository secret `FAMILY_KEY_PASSWORD`. The first build creates `android/keystore/family.p12` with it and commits it. Never change the key or the password, or installed apps can't update.
 
 ## Firebase
 
