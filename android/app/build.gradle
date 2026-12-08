@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.familyroster.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.familyroster.app'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    // Fixed key so every build installs as an update. The password is a repository secret
+    // (FAMILY_KEY_PASSWORD), so nobody else can sign an app that installs over this one.
+    signingConfigs {
+        release {
+            storeFile rootProject.file('keystore/family.p12')
+            storeType 'pkcs12'
+            storePassword System.getenv('FAMILY_KEY_PASSWORD') ?: ''
+            keyAlias 'family'
+            keyPassword System.getenv('FAMILY_KEY_PASSWORD') ?: ''
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

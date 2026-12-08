@@ -20,16 +20,15 @@ Try it without a roster: open the app with `#demo` at the end of the address.
 ## How the link works
 
 ```
-Pilot Logbook (Android)  ──writes──▶  secret GitHub gist (roster.json)  ◀──reads──  Family Roster (this app)
+Pilot Logbook (Android)  ──writes──▶  Firebase (rosters/<random id>)  ◀──reads──  Family Roster (web or Android app)
 ```
 
-- In the logbook: **More → Roster settings → Share roster with family**.
-  - Paste a GitHub token that has only the **gist** permission. You can [create one here](https://github.com/settings/tokens/new?scopes=gist&description=Family%20roster).
-  - Then tap **Start sharing** and **Send link**.
-- After that, the logbook updates the gist each time the roster changes: on import, on edit, or when it is removed.
-- **Stop sharing** deletes the gist, and the family link stops working.
-- What is shared: your first name, home base (optional) and the duties (dates, codes, times, airports). Your flight log, crew names and keys are never shared.
-- The gist is *secret*: it isn't listed or searchable, but anyone with the link can open it.
+- **Pilot:** in Pilot Logbook, go to More → Roster settings → Share roster with family → **Start sharing** → **Send link**. No account is needed: the app signs in anonymously, and only that sign-in can change or delete its roster.
+- **Family:** tap the link (`…/Familiy-Roster/#r=<id>`) and the roster opens in the browser. On Android the page offers **Open in app**. If the app isn't installed, the APK downloads; once it's installed, tapping the link again opens the roster in the app. On iPhone, use "Add to Home screen".
+- **Updates:** every roster change in the logbook updates the shared copy, and the app picks it up when opened and every 5 minutes.
+- **What is shared:** first name, home base (optional) and duties. The flight log, crew names and keys are never shared.
+- **Privacy:** anyone with the link can see the roster. **Stop sharing** deletes it.
+- Links from the first version (`#g=<gist>`) still work.
 
 ## Publishing (one-time)
 
@@ -41,9 +40,20 @@ The app is plain HTML hosted free on GitHub Pages:
 
 If the repository is renamed, update `FAM_APP` in the logbook's `index.html`.
 
+## Android app
+
+`android/` is a small app that shows this page full screen and opens `familyroster://open?r=<id>` links. It is built by `.github/workflows/android.yml` and published as **FamilyRoster.apk** under Releases ([latest](https://github.com/Barlacher98/Familiy-Roster/releases/latest/download/FamilyRoster.apk)). The page loads live, so changes to the web app reach the Android app without a new APK.
+
+Signing: `android/keystore/family.p12`, with its password in the repository secret `FAMILY_KEY_PASSWORD`. Never change the key or password, or installed apps can't update.
+
+## Firebase
+
+The project's `apiKey` and `projectId` go in `FB` in `index.html` (and in Pilot Logbook). Firestore rules allow reading one roster by its id, never listing rosters, and writing only by the anonymous user who created it.
+
 ## Files
 
 - `index.html` – the whole app
 - `airports.js` – city names for airport codes (OurAirports, public domain)
 - `sw.js`, `manifest.webmanifest`, `icon-*.png` – install to home screen and work offline
-- `.github/workflows/pages.yml` – publishing
+- `.github/workflows/pages.yml` – publishing the web app
+- `android/`, `.github/workflows/android.yml` – the Android app

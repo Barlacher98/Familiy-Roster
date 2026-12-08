@@ -107,27 +107,30 @@ label{font-size:14px;font-weight:600}
 'use strict';
 /* ---------- texts (English, German, Italian — chosen from the phone's language) ---------- */
 const TX={
- en:{welcome:'Welcome',setupTxt:'Paste the roster link you were sent. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
+ en:{welcome:'Welcome',setupTxt:'Tap the roster link you were sent, or paste it here. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
   rosterOf:n=>n?`${n}'s roster`:'Roster',updated:'Updated',never:'not yet',offline:'No connection — showing the copy from',stopped:'This roster is no longer shared.',badLink:'That doesn\'t look like a roster link.',
   changed:n=>`Roster changed: ${n} day${n===1?'':'s'} updated`,ok:'Got it',now:'Right now',inAir:'In the air',flying:'At work · flying',lands:'lands',departs:'departs',onGround:'On the ground in',dutyEnds:'Duty ends',
   standby:'On standby',standbyTxt:'Could be called out to fly',until:'until',free:'Free',dayOff:'Day off',leave:'On leave',working:'Working',later:'Working later today',checkIn:'check-in',home:'Back home about',
   next:'Next duty',inD:d=>d===0?'today':d===1?'tomorrow':`in ${d} days`,noDuties:'No duties in the roster yet.',more:'Show more days',sectors:n=>`${n} flight${n===1?'':'s'}`,planned:'Planned — may change',
   settings:'Settings',times:'Show times in',myTime:'My time',utc:'UTC',lang:'Language',forget:'Use a different link',install:'Tip: in the browser menu choose “Add to Home screen” to keep this as an app.',
-  rosterTo:'Roster known until',kinds:{fly:'Flying',sby:'Standby',sim:'Training',pos:'Travel / other',leave:'Leave',off:'Off'},ago:{s:'just now',m:'min ago',h:'h ago',d:'days ago'},demoNote:'Example data',close:'Close',report:'Check-in',end:'End'},
- de:{welcome:'Willkommen',setupTxt:'Füge den Dienstplan-Link ein, den du bekommen hast. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
+  rosterTo:'Roster known until',kinds:{fly:'Flying',sby:'Standby',sim:'Training',pos:'Travel / other',leave:'Leave',off:'Off'},ago:{s:'just now',m:'min ago',h:'h ago',d:'days ago'},demoNote:'Example data',close:'Close',report:'Check-in',end:'End',
+  getApp:'Family Roster app for Android',getAppTxt:'Opens straight to this roster. If it isn\'t installed yet, the download starts — install it, then tap the link you were sent again.',openApp:'Open in app',notNow:'Not now'},
+ de:{welcome:'Willkommen',setupTxt:'Tippe auf den Dienstplan-Link, den du bekommen hast, oder füge ihn hier ein. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
   rosterOf:n=>n?`Dienstplan von ${n}`:'Dienstplan',updated:'Aktualisiert',never:'noch nicht',offline:'Keine Verbindung — Stand vom',stopped:'Dieser Dienstplan wird nicht mehr geteilt.',badLink:'Das sieht nicht wie ein Dienstplan-Link aus.',
   changed:n=>`Dienstplan geändert: ${n} Tag${n===1?'':'e'} aktualisiert`,ok:'OK',now:'Gerade jetzt',inAir:'In der Luft',flying:'Im Dienst · fliegt',lands:'landet',departs:'Abflug',onGround:'Am Boden in',dutyEnds:'Dienstende',
   standby:'Bereitschaft',standbyTxt:'Kann zum Fliegen gerufen werden',until:'bis',free:'Frei',dayOff:'Freier Tag',leave:'Urlaub',working:'Im Dienst',later:'Heute später im Dienst',checkIn:'Dienstbeginn',home:'Wieder zu Hause ca.',
   next:'Nächster Dienst',inD:d=>d===0?'heute':d===1?'morgen':`in ${d} Tagen`,noDuties:'Noch keine Dienste im Plan.',more:'Mehr Tage zeigen',sectors:n=>`${n} Flug${n===1?'':'e'}`,planned:'Geplant — kann sich ändern',
   settings:'Einstellungen',times:'Zeiten anzeigen in',myTime:'Meine Zeit',utc:'UTC',lang:'Sprache',forget:'Anderen Link verwenden',install:'Tipp: Im Browser-Menü „Zum Startbildschirm“ wählen, dann ist es wie eine App.',
-  rosterTo:'Plan bekannt bis',kinds:{fly:'Fliegen',sby:'Bereitschaft',sim:'Training',pos:'Reise / Sonstiges',leave:'Urlaub',off:'Frei'},ago:{s:'gerade eben',m:'Min.',h:'Std.',d:'Tagen'},demoNote:'Beispieldaten',close:'Schließen',report:'Dienstbeginn',end:'Ende'},
- it:{welcome:'Benvenuto',setupTxt:'Incolla il link del turno che hai ricevuto. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
+  rosterTo:'Plan bekannt bis',kinds:{fly:'Fliegen',sby:'Bereitschaft',sim:'Training',pos:'Reise / Sonstiges',leave:'Urlaub',off:'Frei'},ago:{s:'gerade eben',m:'Min.',h:'Std.',d:'Tagen'},demoNote:'Beispieldaten',close:'Schließen',report:'Dienstbeginn',end:'Ende',
+  getApp:'Family-Roster-App für Android',getAppTxt:'Öffnet direkt diesen Dienstplan. Ist sie noch nicht installiert, startet der Download — installieren und dann den erhaltenen Link nochmal antippen.',openApp:'In der App öffnen',notNow:'Nicht jetzt'},
+ it:{welcome:'Benvenuto',setupTxt:'Tocca il link dei turni che hai ricevuto, oppure incollalo qui. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
   rosterOf:n=>n?`Turni di ${n}`:'Turni',updated:'Aggiornato',never:'non ancora',offline:'Nessuna connessione — copia del',stopped:'Questi turni non sono più condivisi.',badLink:'Non sembra un link dei turni.',
   changed:n=>`Turni cambiati: ${n} giorn${n===1?'o':'i'} aggiornat${n===1?'o':'i'}`,ok:'Ok',now:'Adesso',inAir:'In volo',flying:'In servizio · vola',lands:'atterra',departs:'parte',onGround:'A terra a',dutyEnds:'Fine servizio',
   standby:'In riserva',standbyTxt:'Può essere chiamato a volare',until:'fino alle',free:'Libero',dayOff:'Giorno libero',leave:'In ferie',working:'In servizio',later:'In servizio più tardi oggi',checkIn:'presentazione',home:'A casa verso le',
   next:'Prossimo servizio',inD:d=>d===0?'oggi':d===1?'domani':`tra ${d} giorni`,noDuties:'Ancora nessun servizio.',more:'Mostra altri giorni',sectors:n=>`${n} vol${n===1?'o':'i'}`,planned:'Pianificato — può cambiare',
   settings:'Impostazioni',times:'Orari in',myTime:'Mio orario',utc:'UTC',lang:'Lingua',forget:'Usa un altro link',install:'Consiglio: dal menu del browser scegli “Aggiungi a schermata Home” per averla come app.',
-  rosterTo:'Turni noti fino al',kinds:{fly:'Volo',sby:'Riserva',sim:'Addestramento',pos:'Viaggio / altro',leave:'Ferie',off:'Libero'},ago:{s:'adesso',m:'min fa',h:'h fa',d:'giorni fa'},demoNote:'Dati di esempio',close:'Chiudi',report:'Presentazione',end:'Fine'}};
+  rosterTo:'Turni noti fino al',kinds:{fly:'Volo',sby:'Riserva',sim:'Addestramento',pos:'Viaggio / altro',leave:'Ferie',off:'Libero'},ago:{s:'adesso',m:'min fa',h:'h fa',d:'giorni fa'},demoNote:'Dati di esempio',close:'Chiudi',report:'Presentazione',end:'Fine',
+  getApp:'App Family Roster per Android',getAppTxt:'Apre direttamente questi turni. Se non è ancora installata parte il download — installala e poi tocca di nuovo il link ricevuto.',openApp:'Apri nell\'app',notNow:'Non ora'}};
 const LS={get:(k,d)=>{try{const v=localStorage.getItem('fr.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('fr.'+k,JSON.stringify(v))}catch(e){}}};
 let lang=LS.get('lang',null)||((navigator.language||'en').slice(0,2) in TX?(navigator.language||'en').slice(0,2):'en');
 const T=()=>TX[lang];
@@ -135,31 +138,42 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const city=c=>(window.CITY&&CITY[c])||c||'';
 
-/* ---------- where the roster comes from ---------- */
-function parseLink(s){s=String(s||'').trim();const h=s.includes('#')?s.slice(s.indexOf('#')+1):s;
- const p=new URLSearchParams(h);let g=p.get('g'),u=p.get('u')||'';
+/* ---------- where the roster comes from ----------
+   #r=<id>  roster shared from Pilot Logbook through Firebase (current)
+   #g=<gist>&u=<user>  roster in a secret GitHub gist (first version) */
+const FB={apiKey:'__FB_API_KEY__',projectId:'__FB_PROJECT_ID__'};
+const SITE='https://barlacher98.github.io/Familiy-Roster/',APK='https://github.com/Barlacher98/Familiy-Roster/releases/latest/download/FamilyRoster.apk',PKG='com.familyroster.app';
+const IN_APP=/FamilyRosterApp/.test(navigator.userAgent),ANDROID=/Android/i.test(navigator.userAgent);
+function parseLink(s){s=String(s||'').trim();const h=s.includes('#')?s.slice(s.indexOf('#')+1):s.includes('?')?s.slice(s.indexOf('?')+1):s;
+ const p=new URLSearchParams(h);const r=p.get('r');if(r&&/^[A-Za-z0-9]{20,40}$/.test(r))return{r};
+ let g=p.get('g'),u=p.get('u')||'';
  if(!g){const m=s.match(/gist\.github(?:usercontent)?\.com\/(?:([\w-]+)\/)?([0-9a-f]{20,})/i);if(m){g=m[2];u=m[1]||''}else if(/^[0-9a-f]{20,}$/i.test(s))g=s}
  return g&&/^[0-9a-f]{20,}$/i.test(g)?{g,u}:null}
 let SRC=LS.get('src',null),DATA=LS.get('data',null),FETCHED=LS.get('fetched',0),state='';
 const hashSrc=parseLink(location.hash);
-if(hashSrc){SRC=hashSrc;LS.set('src',SRC);if(DATA&&DATA._g!==SRC.g){DATA=null;LS.set('data',null);LS.set('seen',null)}history.replaceState(null,'',location.pathname)}
+const srcKey=s=>s?(s.r||s.g):'';
+if(hashSrc){SRC=hashSrc;LS.set('src',SRC);if(DATA&&DATA._g!==srcKey(SRC)){DATA=null;LS.set('data',null);LS.set('seen',null)}history.replaceState(null,'',location.pathname)}
 const DEMO=location.hash==='#demo';
 
 async function fetchRoster(){
  if(DEMO){DATA=demoData();FETCHED=Date.now();state='';return}
  if(!SRC)return;
  let j=null,err=null;
- try{const r=await fetch(`https://api.github.com/gists/${SRC.g}`,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+ if(SRC.r){
+  try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/rosters/${SRC.r}?key=${FB.apiKey}`,{cache:'no-store'});
+   if(r.status===404){state='gone';return}
+   if(r.ok){const d=await r.json();j=JSON.parse(d.fields.data.stringValue)}}catch(e){err=e}
+ }else try{const r=await fetch(`https://api.github.com/gists/${SRC.g}`,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
   if(r.status===404){state='gone';return}
   if(!r.ok)throw new Error('HTTP '+r.status);
   const g=await r.json(),f=g.files&&g.files['roster.json'];if(!f)throw new Error('no roster.json');
   j=JSON.parse(f.truncated?await(await fetch(f.raw_url,{cache:'no-store'})).text():f.content);
   if(g.owner&&g.owner.login&&SRC.u!==g.owner.login){SRC.u=g.owner.login;LS.set('src',SRC)}
  }catch(e){err=e}
- if(!j&&SRC.u){ // API limit or hiccup: the raw file is served from a CDN without a request limit
+ if(!j&&SRC.g&&SRC.u){ // API limit or hiccup: the raw file is served from a CDN without a request limit
   try{const r=await fetch(`https://gist.githubusercontent.com/${SRC.u}/${SRC.g}/raw/roster.json?t=${Date.now()}`,{cache:'no-store'});if(r.status===404){state='gone';return}if(r.ok)j=await r.json()}catch(e){}}
  if(!j){state='offline';return}
- state='';j._g=SRC.g;
+ state='';j._g=srcKey(SRC);
  if(!DATA||(j.updated||0)>=(DATA.updated||0))DATA=j;
  FETCHED=Date.now();LS.set('data',DATA);LS.set('fetched',FETCHED);
 }
@@ -258,7 +272,11 @@ function render(){texts();const t=T();
  if(state==='gone')msg=`<div class="banner"><b>${esc(t.stopped)}</b></div>`;
  else if(state==='offline'&&DATA)msg=`<div class="banner"><b>${esc(t.offline)} ${esc(new Date(FETCHED).toLocaleString(lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</b></div>`;
  const ch=changedDays();if(ch.length)msg+=`<div class="banner"><b>${esc(t.changed(ch.length))}</b><button class="btn sm" id="bSeen">${esc(t.ok)}</button></div>`;
- $('#msg').innerHTML=msg;const bs=$('#bSeen');if(bs)bs.onclick=()=>{LS.set('seen',daySigs());render()};
+ if(ANDROID&&!IN_APP&&!DEMO&&SRC&&!LS.get('noApp',false)){
+  const q=SRC.r?'r='+SRC.r:`g=${SRC.g}&u=${SRC.u||''}`;
+  const intent=`intent://open?${q}#Intent;scheme=familyroster;package=${PKG};S.browser_fallback_url=${encodeURIComponent(APK)};end`;
+  msg+=`<div class="card" style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div style="flex:1"><b>${esc(t.getApp)}</b><div class="muted" style="font-size:13px">${esc(t.getAppTxt)}</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn sm" href="${intent}" style="text-decoration:none">${esc(t.openApp)}</a><button class="btn ghost sm" id="bNoApp">${esc(t.notNow)}</button></div></div></div>`}
+ $('#msg').innerHTML=msg;const na=$('#bNoApp');if(na)na.onclick=()=>{LS.set('noApp',true);render()};const bs=$('#bSeen');if(bs)bs.onclick=()=>{LS.set('seen',daySigs());render()};
  if(DATA&&!LS.get('seen',null))LS.set('seen',daySigs()); // first visit: nothing is "changed"
  $('#now').innerHTML=DATA?nowCard():'';
  $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
@@ -273,7 +291,7 @@ function settings(){const t=T();
  $('#sheetIn').innerHTML=`<h2 style="margin-top:0">${esc(t.settings)}</h2>
  <label>${esc(t.times)}</label><div class="seg" id="sTz"><button data-v="local">${esc(t.myTime)}</button><button data-v="utc">${esc(t.utc)}</button></div>
  <label>${esc(t.lang)}</label><div class="seg" id="sLang"><button data-v="en">English</button><button data-v="de">Deutsch</button><button data-v="it">Italiano</button></div>
- <p class="muted" style="font-size:14px">${esc(t.install)}</p>
+ ${IN_APP?'':`<p class="muted" style="font-size:14px">${esc(t.install)}</p>`}
  <div style="display:flex;gap:8px;flex-wrap:wrap">${SRC||DEMO?`<button class="btn ghost" id="sForget">${esc(t.forget)}</button>`:''}<button class="btn" id="sClose">${esc(t.close)}</button></div>`;
  const mark=()=>{$$('#sTz button').forEach(b=>b.classList.toggle('on',b.dataset.v===tzMode));$$('#sLang button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang))};mark();
  $$('#sTz button').forEach(b=>b.onclick=()=>{tzMode=b.dataset.v;LS.set('tz',tzMode);mark();render()});

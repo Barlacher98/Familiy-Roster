@@ -1,0 +1,35 @@
+name: Build Android app
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      FAMILY_KEY_PASSWORD: ${{ secrets.FAMILY_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the signing password
+        run: |
+          if [ -z "$FAMILY_KEY_PASSWORD" ]; then echo "::error::Add the repository secret FAMILY_KEY_PASSWORD (Settings → Secrets and variables → Actions)"; exit 1; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+      - name: Publish APK as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk FamilyRoster.apk
+          TAG="app-v1.0.${{ github.run_number }}"
+          gh release create "$TAG" FamilyRoster.apk --title "Family Roster for Android $TAG" --notes "Open this page on your Android phone and tap **FamilyRoster.apk** to install or update. Then tap the roster link you were sent." --latest
