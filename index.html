@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Family Roster</title>
+<meta name="theme-color" content="#0c2440">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Roster">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mute:#66758a;--line:#e1e6ee;--chip:#eef2f7;--brand:#0c2440;--acc:#1f6fd1;--warn:#fff4dc;--warnInk:#7a4b00;
+ --fly:#163a5f;--sby:#b26a00;--sim:#6a3fb0;--pos:#4a6a80;--leave:#1d7a46;--off:#9aa7b6}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1118;--card:#151e29;--ink:#e8eef5;--mute:#93a3b6;--line:#243142;--chip:#1d2836;--warn:#3a2c10;--warnInk:#ffd68a;--fly:#2f6eaa;--off:#4c5a6b}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;flex:1;line-height:1.2}
+header small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:19px;cursor:pointer}
+.ib.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bottom) + 24px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.now{border:0;color:#fff;background:linear-gradient(135deg,#123257,#1f6fd1)}
+.now.k-sby{background:linear-gradient(135deg,#7a4a00,#c47a0a)}.now.k-off,.now.k-leave,.now.k-free{background:linear-gradient(135deg,#145a36,#2b9a5c)}
+.now .lab{font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.now .big{font-size:24px;font-weight:700;margin:2px 0 4px;line-height:1.2}
+.now .sub{opacity:.92}
+.prog{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:#fff;border-radius:3px}
+.next{display:flex;gap:12px;align-items:center}
+.next .when{font-size:13px;color:var(--mute)}
+.banner{background:var(--warn);color:var(--warnInk);border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.banner b{flex:1;font-weight:600}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--chip);color:var(--ink)}.btn.sm{padding:6px 12px;font-size:14px}
+.tabs{display:flex;background:var(--chip);border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.day{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:700;color:var(--mute);margin:16px 4px 6px}
+.day.today{color:var(--acc)}
+.duty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px}
+.duty.planned{border-style:dashed}.duty.changed{box-shadow:inset 4px 0 0 #e0a100}
+.bar{width:6px;border-radius:3px;flex:none}
+.duty .t{font-weight:700}.duty .m{color:var(--mute);font-size:14px}
+.legs{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
+.legs li{display:flex;gap:8px;padding:3px 0;border-top:1px dashed var(--line)}.legs li:first-child{border-top:0}
+.legs .tm{font-variant-numeric:tabular-nums;color:var(--mute);min-width:96px}
+.legs li.air{font-weight:700;color:var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;color:#fff;vertical-align:1px}
+.k-fly .bar,.tag.k-fly,.c.k-fly{background:var(--fly)}.k-sby .bar,.k-hsby .bar,.k-asby .bar,.tag.k-sby,.c.k-sby{background:var(--sby)}
+.k-sim .bar,.tag.k-sim,.c.k-sim{background:var(--sim)}.k-pos .bar,.k-med .bar,.k-other .bar,.tag.k-pos,.tag.k-other,.c.k-pos,.c.k-other{background:var(--pos)}
+.k-leave .bar,.tag.k-leave,.c.k-leave{background:var(--leave)}.k-off .bar,.tag.k-off,.c.k-off{background:var(--off)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h b{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.grid .wd{font-size:12px;text-align:center;color:var(--mute);font-weight:600}
+.cell{min-height:62px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;position:relative}
+.cell.out{opacity:.35}.cell.today{border:2px solid var(--acc)}.cell.sel{background:var(--chip)}
+.cell .n{font-weight:700;font-size:13px}
+.cell .c{color:#fff;border-radius:5px;padding:1px 3px;font-weight:700;font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .ch{position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:#e0a100}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);margin:10px 2px}
+.legend span{display:flex;align-items:center;gap:5px}.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.muted{color:var(--mute)}.center{text-align:center}
+input{width:100%;font:inherit;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.on{display:flex}.sheet>div{background:var(--bg);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);max-height:85vh;overflow:auto}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;margin:4px 0 12px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;color:var(--mute);cursor:pointer}.seg button.on{background:var(--card);color:var(--ink);font-weight:600}
+label{font-size:14px;font-weight:600}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <h1 id="ttl">Roster<small id="upd"></small></h1>
+ <button class="ib" id="bRef" aria-label="Refresh">⟳</button>
+ <button class="ib" id="bSet" aria-label="Settings">⚙</button>
+</header>
+<main>
+ <section id="vSetup" class="hide">
+  <div class="card">
+   <h2 style="margin-top:0" data-t="welcome"></h2>
+   <p data-t="setupTxt"></p>
+   <input id="inLink" placeholder="https://…#g=…" autocomplete="off" autocapitalize="off" spellcheck="false">
+   <p id="setupErr" class="muted" style="color:#c0392b"></p>
+   <button class="btn" id="bLink" data-t="open" style="width:100%"></button>
+   <p class="center" style="margin-top:14px"><a href="#demo" id="aDemo" data-t="demo"></a></p>
+  </div>
+ </section>
+ <section id="vMain" class="hide">
+  <div id="msg"></div>
+  <div id="now"></div>
+  <div class="tabs"><button data-tab="list" class="on" data-t="upcoming"></button><button data-tab="cal" data-t="month"></button></div>
+  <div id="list"></div>
+  <div id="cal" class="hide"></div>
+ </section>
+</main>
+<div class="sheet" id="sheet"><div id="sheetIn"></div></div>
+<script src="airports.js"></script>
+<script>
+'use strict';
+/* ---------- texts (English, German, Italian — chosen from the phone's language) ---------- */
+const TX={
+ en:{welcome:'Welcome',setupTxt:'Paste the roster link you were sent. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
+  rosterOf:n=>n?`${n}'s roster`:'Roster',updated:'Updated',never:'not yet',offline:'No connection — showing the copy from',stopped:'This roster is no longer shared.',badLink:'That doesn\'t look like a roster link.',
+  changed:n=>`Roster changed: ${n} day${n===1?'':'s'} updated`,ok:'Got it',now:'Right now',inAir:'In the air',flying:'At work · flying',lands:'lands',departs:'departs',onGround:'On the ground in',dutyEnds:'Duty ends',
+  standby:'On standby',standbyTxt:'Could be called out to fly',until:'until',free:'Free',dayOff:'Day off',leave:'On leave',working:'Working',later:'Working later today',checkIn:'check-in',home:'Back home about',
+  next:'Next duty',inD:d=>d===0?'today':d===1?'tomorrow':`in ${d} days`,noDuties:'No duties in the roster yet.',more:'Show more days',sectors:n=>`${n} flight${n===1?'':'s'}`,planned:'Planned — may change',
+  settings:'Settings',times:'Show times in',myTime:'My time',utc:'UTC',lang:'Language',forget:'Use a different link',install:'Tip: in the browser menu choose “Add to Home screen” to keep this as an app.',
+  rosterTo:'Roster known until',kinds:{fly:'Flying',sby:'Standby',sim:'Training',pos:'Travel / other',leave:'Leave',off:'Off'},ago:{s:'just now',m:'min ago',h:'h ago',d:'days ago'},demoNote:'Example data',close:'Close',report:'Check-in',end:'End'},
+ de:{welcome:'Willkommen',setupTxt:'Füge den Dienstplan-Link ein, den du bekommen hast. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
+  rosterOf:n=>n?`Dienstplan von ${n}`:'Dienstplan',updated:'Aktualisiert',never:'noch nicht',offline:'Keine Verbindung — Stand vom',stopped:'Dieser Dienstplan wird nicht mehr geteilt.',badLink:'Das sieht nicht wie ein Dienstplan-Link aus.',
+  changed:n=>`Dienstplan geändert: ${n} Tag${n===1?'':'e'} aktualisiert`,ok:'OK',now:'Gerade jetzt',inAir:'In der Luft',flying:'Im Dienst · fliegt',lands:'landet',departs:'Abflug',onGround:'Am Boden in',dutyEnds:'Dienstende',
+  standby:'Bereitschaft',standbyTxt:'Kann zum Fliegen gerufen werden',until:'bis',free:'Frei',dayOff:'Freier Tag',leave:'Urlaub',working:'Im Dienst',later:'Heute später im Dienst',checkIn:'Dienstbeginn',home:'Wieder zu Hause ca.',
+  next:'Nächster Dienst',inD:d=>d===0?'heute':d===1?'morgen':`in ${d} Tagen`,noDuties:'Noch keine Dienste im Plan.',more:'Mehr Tage zeigen',sectors:n=>`${n} Flug${n===1?'':'e'}`,planned:'Geplant — kann sich ändern',
+  settings:'Einstellungen',times:'Zeiten anzeigen in',myTime:'Meine Zeit',utc:'UTC',lang:'Sprache',forget:'Anderen Link verwenden',install:'Tipp: Im Browser-Menü „Zum Startbildschirm“ wählen, dann ist es wie eine App.',
+  rosterTo:'Plan bekannt bis',kinds:{fly:'Fliegen',sby:'Bereitschaft',sim:'Training',pos:'Reise / Sonstiges',leave:'Urlaub',off:'Frei'},ago:{s:'gerade eben',m:'Min.',h:'Std.',d:'Tagen'},demoNote:'Beispieldaten',close:'Schließen',report:'Dienstbeginn',end:'Ende'},
+ it:{welcome:'Benvenuto',setupTxt:'Incolla il link del turno che hai ricevuto. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
+  rosterOf:n=>n?`Turni di ${n}`:'Turni',updated:'Aggiornato',never:'non ancora',offline:'Nessuna connessione — copia del',stopped:'Questi turni non sono più condivisi.',badLink:'Non sembra un link dei turni.',
+  changed:n=>`Turni cambiati: ${n} giorn${n===1?'o':'i'} aggiornat${n===1?'o':'i'}`,ok:'Ok',now:'Adesso',inAir:'In volo',flying:'In servizio · vola',lands:'atterra',departs:'parte',onGround:'A terra a',dutyEnds:'Fine servizio',
+  standby:'In riserva',standbyTxt:'Può essere chiamato a volare',until:'fino alle',free:'Libero',dayOff:'Giorno libero',leave:'In ferie',working:'In servizio',later:'In servizio più tardi oggi',checkIn:'presentazione',home:'A casa verso le',
+  next:'Prossimo servizio',inD:d=>d===0?'oggi':d===1?'domani':`tra ${d} giorni`,noDuties:'Ancora nessun servizio.',more:'Mostra altri giorni',sectors:n=>`${n} vol${n===1?'o':'i'}`,planned:'Pianificato — può cambiare',
+  settings:'Impostazioni',times:'Orari in',myTime:'Mio orario',utc:'UTC',lang:'Lingua',forget:'Usa un altro link',install:'Consiglio: dal menu del browser scegli “Aggiungi a schermata Home” per averla come app.',
+  rosterTo:'Turni noti fino al',kinds:{fly:'Volo',sby:'Riserva',sim:'Addestramento',pos:'Viaggio / altro',leave:'Ferie',off:'Libero'},ago:{s:'adesso',m:'min fa',h:'h fa',d:'giorni fa'},demoNote:'Dati di esempio',close:'Chiudi',report:'Presentazione',end:'Fine'}};
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('fr.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('fr.'+k,JSON.stringify(v))}catch(e){}}};
+let lang=LS.get('lang',null)||((navigator.language||'en').slice(0,2) in TX?(navigator.language||'en').slice(0,2):'en');
+const T=()=>TX[lang];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const city=c=>(window.CITY&&CITY[c])||c||'';
+
+/* ---------- where the roster comes from ---------- */
+function parseLink(s){s=String(s||'').trim();const h=s.includes('#')?s.slice(s.indexOf('#')+1):s;
+ const p=new URLSearchParams(h);let g=p.get('g'),u=p.get('u')||'';
+ if(!g){const m=s.match(/gist\.github(?:usercontent)?\.com\/(?:([\w-]+)\/)?([0-9a-f]{20,})/i);if(m){g=m[2];u=m[1]||''}else if(/^[0-9a-f]{20,}$/i.test(s))g=s}
+ return g&&/^[0-9a-f]{20,}$/i.test(g)?{g,u}:null}
+let SRC=LS.get('src',null),DATA=LS.get('data',null),FETCHED=LS.get('fetched',0),state='';
+const hashSrc=parseLink(location.hash);
+if(hashSrc){SRC=hashSrc;LS.set('src',SRC);if(DATA&&DATA._g!==SRC.g){DATA=null;LS.set('data',null);LS.set('seen',null)}history.replaceState(null,'',location.pathname)}
+const DEMO=location.hash==='#demo';
+
+async function fetchRoster(){
+ if(DEMO){DATA=demoData();FETCHED=Date.now();state='';return}
+ if(!SRC)return;
+ let j=null,err=null;
+ try{const r=await fetch(`https://api.github.com/gists/${SRC.g}`,{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});
+  if(r.status===404){state='gone';return}
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const g=await r.json(),f=g.files&&g.files['roster.json'];if(!f)throw new Error('no roster.json');
+  j=JSON.parse(f.truncated?await(await fetch(f.raw_url,{cache:'no-store'})).text():f.content);
+  if(g.owner&&g.owner.login&&SRC.u!==g.owner.login){SRC.u=g.owner.login;LS.set('src',SRC)}
+ }catch(e){err=e}
+ if(!j&&SRC.u){ // API limit or hiccup: the raw file is served from a CDN without a request limit
+  try{const r=await fetch(`https://gist.githubusercontent.com/${SRC.u}/${SRC.g}/raw/roster.json?t=${Date.now()}`,{cache:'no-store'});if(r.status===404){state='gone';return}if(r.ok)j=await r.json()}catch(e){}}
+ if(!j){state='offline';return}
+ state='';j._g=SRC.g;
+ if(!DATA||(j.updated||0)>=(DATA.updated||0))DATA=j;
+ FETCHED=Date.now();LS.set('data',DATA);LS.set('fetched',FETCHED);
+}
+
+/* ---------- time helpers ---------- */
+let tzMode=LS.get('tz','local');
+const fmtT=ms=>ms==null?'':new Intl.DateTimeFormat(lang,{hour:'2-digit',minute:'2-digit',hour12:false,...(tzMode==='utc'?{timeZone:'UTC'}:{})}).format(ms)+(tzMode==='utc'?'Z':'');
+const isoToday=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const isoMs=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).getTime()};
+const addDays=(s,n)=>{const d=new Date(isoMs(s));d.setDate(d.getDate()+n);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayDiff=(a,b)=>Math.round((isoMs(b)-isoMs(a))/864e5);
+const fmtDay=(s,opt)=>new Intl.DateTimeFormat(lang,opt||{weekday:'long',day:'numeric',month:'long'}).format(isoMs(s));
+function ago(ms){if(!ms)return T().never;const s=(Date.now()-ms)/1e3,a=T().ago;
+ if(s<90)return a.s;if(s<3600)return Math.round(s/60)+' '+a.m;if(s<86400)return Math.round(s/3600)+' '+a.h;return Math.round(s/86400)+' '+a.d}
+
+/* ---------- duties ---------- */
+const KIND=k=>k==='fly'?'fly':/sby/.test(k||'')?'sby':k==='sim'?'sim':k==='leave'?'leave':k==='off'?'off':'pos';
+const duties=()=>(DATA&&DATA.duties||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)||((a.report??a.start??0)-(b.report??b.start??0)));
+const legs=d=>(d.items||[]).filter(i=>(i.kind==='flight'||i.kind==='pos')&&i.dep&&i.arr);
+const dS=d=>d.report??d.start,dE=d=>d.end??(d.start!=null?d.start+36e5:null);
+function dTitle(d){const L=legs(d);
+ if(d.kind==='fly'&&L.length){const r=[L[0].dep,...L.map(l=>l.arr)];return r.map(city).join(' → ')}
+ if(d.allDay&&d.kind==='off')return T().dayOff;if(d.allDay&&d.kind==='leave')return T().leave;
+ if(/sby/.test(d.kind))return T().standby+(d.dep||d.items&&d.items[0]&&d.items[0].dep?' · '+city(d.dep||d.items[0].dep):'');
+ return d.title||d.code||''}
+function chip(d){const L=legs(d);return d.kind==='fly'?`✈ ${L.filter(l=>l.kind==='flight').length||''}`.trim():d.allDay&&d.kind==='off'?'OFF':(d.code||d.title||'').slice(0,6)}
+function sig(d){return JSON.stringify([d.kind,d.code,dS(d),d.end,(d.items||[]).map(i=>[i.code,i.dep,i.arr,i.start,i.end])])}
+function daySigs(){const m={};duties().forEach(d=>{m[d.date]=(m[d.date]||'')+sig(d)});return m}
+function changedDays(){const seen=LS.get('seen',null);if(!seen||!DATA)return[];const now=daySigs(),t=isoToday();
+ return[...new Set([...Object.keys(now),...Object.keys(seen)])].filter(k=>k>=t&&now[k]!==seen[k]).sort()}
+
+/* ---------- right-now card ---------- */
+function nowCard(){const t=T(),now=Date.now(),today=isoToday(),D=duties();
+ const cur=D.find(d=>!d.allDay&&dS(d)!=null&&dS(d)<=now&&now<=dE(d));
+ const todayAll=D.find(d=>d.date===today&&d.allDay);
+ const nxt=D.find(d=>!d.allDay&&dS(d)!=null&&dS(d)>now&&(!cur||d!==cur));
+ let k='free',lab=t.now,big=t.free,sub='',pct=null;
+ if(cur){k=KIND(cur.kind);const L=legs(cur);pct=Math.min(100,Math.max(0,(now-dS(cur))/(dE(cur)-dS(cur))*100));
+  if(cur.kind==='fly'&&L.length){const air=L.find(l=>l.start<=now&&now<=l.end),prev=L.filter(l=>l.end!=null&&l.end<now).pop(),nl=L.find(l=>l.start>now),last=L[L.length-1];
+   if(air){lab=t.inAir;big=`${city(air.dep)} → ${city(air.arr)}`;sub=`${t.lands} ${fmtT(air.end)}`}
+   else if(nl){lab=t.flying;big=`${t.onGround} ${city(prev?prev.arr:nl.dep)}`;sub=`${t.departs} ${fmtT(nl.start)} → ${city(nl.arr)}`}
+   else{lab=t.flying;big=`${t.onGround} ${city(last.arr)}`;sub=`${t.dutyEnds} ${fmtT(dE(cur))}`}
+   const base=DATA.base;if(base&&last.arr===base)sub+=` · ${t.home} ${fmtT(dE(cur)+45*6e4)}`}
+  else if(/sby/.test(cur.kind)){lab=t.now;big=t.standby;sub=`${t.until} ${fmtT(dE(cur))} · ${t.standbyTxt}`}
+  else{lab=t.working;big=dTitle(cur);sub=`${t.until} ${fmtT(dE(cur))}`}}
+ else if(todayAll){k=KIND(todayAll.kind);big=todayAll.kind==='leave'?t.leave:t.dayOff}
+ else{const later=D.find(d=>d.date===today&&!d.allDay&&dS(d)>now);if(later){k=KIND(later.kind);big=t.later;sub=`${t.checkIn} ${fmtT(dS(later))} · ${dTitle(later)}`}}
+ let h=`<div class="card now k-${k}"><div class="lab">${esc(lab)}</div><div class="big">${esc(big)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}${pct!=null?`<div class="prog"><i style="width:${pct.toFixed(0)}%"></i></div>`:''}</div>`;
+ if(nxt&&!(cur===undefined&&nxt.date===today&&!todayAll&&big===t.later)){const dd=dayDiff(today,nxt.date);
+  h+=`<div class="card next k-${KIND(nxt.kind)}"><div class="bar" style="align-self:stretch"></div><div><div class="when">${esc(t.next)} · ${esc(t.inD(dd))}</div><div class="t" style="font-weight:700">${esc(dTitle(nxt))}</div><div class="muted">${esc(fmtDay(nxt.date,{weekday:'short',day:'numeric',month:'short'}))} · ${esc(t.checkIn)} ${fmtT(dS(nxt))}</div></div></div>`}
+ return h}
+
+/* ---------- list ---------- */
+let span=LS.get('span',21);
+function dutyHtml(d,ch){const t=T(),k=KIND(d.kind),L=legs(d),now=Date.now();
+ let body='';
+ if(L.length)body=`<ul class="legs">${L.map(l=>`<li class="${l.start<=now&&now<=l.end?'air':''}"><span class="tm">${fmtT(l.start)}–${fmtT(l.end)}</span><span>${esc(city(l.dep))} → ${esc(city(l.arr))}${l.kind==='pos'?' 🚌':''}</span></li>`).join('')}</ul>`;
+ const tm=d.allDay?'':`${esc(t.report)} ${fmtT(dS(d))}${d.end!=null?` · ${esc(t.end)} ${fmtT(d.end)}`:''}`;
+ return`<div class="duty k-${k}${d.planned?' planned':''}${ch?' changed':''}"><div class="bar"></div><div style="flex:1;min-width:0"><div class="t">${esc(dTitle(d))} <span class="tag k-${k}">${esc(t.kinds[k])}</span></div>${tm?`<div class="m">${tm}${L.length?' · '+esc(t.sectors(L.filter(l=>l.kind==='flight').length)):''}</div>`:''}${d.planned?`<div class="m">${esc(t.planned)}</div>`:''}${body}</div></div>`}
+function renderList(){const t=T(),today=isoToday(),D=duties(),ch=new Set(changedDays()),until=addDays(today,span);
+ const by={};D.forEach(d=>{if(d.date>=today&&d.date<=until)(by[d.date]=by[d.date]||[]).push(d)});
+ const keys=Object.keys(by).sort();
+ let h=keys.length?'':`<div class="empty">${esc(t.noDuties)}</div>`;
+ keys.forEach(k=>{const dd=dayDiff(today,k);h+=`<div class="day${dd===0?' today':''}"><span>${esc(fmtDay(k))}</span><span>${dd<2?esc(t.inD(dd)):''}</span></div>`+by[k].map(d=>dutyHtml(d,ch.has(k))).join('')});
+ const last=D.length?D[D.length-1].date:null;
+ if(last&&last>until)h+=`<p class="center"><button class="btn ghost" id="bMore">${esc(t.more)}</button></p>`;
+ if(DATA&&DATA.to)h+=`<p class="center muted" style="font-size:13px">${esc(t.rosterTo)} ${esc(fmtDay(DATA.to,{day:'numeric',month:'long'}))}</p>`;
+ $('#list').innerHTML=h;const bm=$('#bMore');if(bm)bm.onclick=()=>{span+=21;LS.set('span',span);renderList()}}
+
+/* ---------- month calendar ---------- */
+let calM=null,calSel=null;
+function renderCal(){const t=T(),today=isoToday();if(!calM)calM=today.slice(0,7);calSel=calSel||today;
+ const[y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()+6)%7,start=addDays(`${calM}-01`,-off);
+ const by={};duties().forEach(d=>(by[d.date]=by[d.date]||[]).push(d));const ch=new Set(changedDays());
+ const wd=[...Array(7)].map((_,i)=>new Intl.DateTimeFormat(lang,{weekday:'narrow'}).format(new Date(2024,0,1+i)));
+ let h=`<div class="cal-h"><button class="btn ghost sm" id="cPrev">‹</button><b>${esc(new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(first))}</b><button class="btn ghost sm" id="cNext">›</button></div><div class="grid">${wd.map(w=>`<div class="wd">${w}</div>`).join('')}`;
+ for(let i=0;i<42;i++){const ds=addDays(start,i);if(i===35&&ds.slice(0,7)!==calM)break;const L=by[ds]||[];
+  h+=`<div class="cell${ds.slice(0,7)!==calM?' out':''}${ds===today?' today':''}${ds===calSel?' sel':''}" data-d="${ds}"><span class="n">${+ds.slice(8)}</span>${L.slice(0,2).map(d=>`<span class="c k-${KIND(d.kind)}">${esc(chip(d))}</span>`).join('')}${!L.length||L.every(d=>d.allDay)?'':`<span class="muted" style="font-size:11px">${fmtT(dS(L.find(d=>!d.allDay)))}</span>`}${ch.has(ds)?'<i class="ch"></i>':''}</div>`}
+ h+=`</div><div class="legend">${['fly','sby','sim','pos','leave','off'].map(k=>`<span><i class="c k-${k}" style="background:var(--${k})"></i>${esc(t.kinds[k])}</span>`).join('')}</div>`;
+ const sel=by[calSel]||[];h+=`<div class="day"><span>${esc(fmtDay(calSel))}</span></div>`+(sel.length?sel.map(d=>dutyHtml(d,ch.has(calSel))).join(''):`<div class="duty k-off"><div class="bar"></div><div class="muted">${esc(t.free)}</div></div>`);
+ $('#cal').innerHTML=h;
+ $('#cPrev').onclick=()=>{const d=new Date(y,m-2,1);calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;renderCal()};
+ $('#cNext').onclick=()=>{const d=new Date(y,m,1);calM=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;renderCal()};
+ $$('#cal .cell').forEach(c=>c.onclick=()=>{calSel=c.dataset.d;renderCal()});
+ let x0=null;const g=$('#cal .grid');g.ontouchstart=e=>{x0=e.touches[0].clientX};g.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)(dx<0?$('#cNext'):$('#cPrev')).click()}}
+
+/* ---------- screens ---------- */
+let tab='list';
+function texts(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>{const v=T()[e.dataset.t];if(typeof v==='string')e.textContent=v})}
+function render(){texts();const t=T();
+ if(!SRC&&!DEMO){$('#vSetup').classList.remove('hide');$('#vMain').classList.add('hide');$('#ttl').firstChild.textContent=t.rosterOf('');$('#upd').textContent='';$('#bRef').classList.add('hide');return}
+ $('#vSetup').classList.add('hide');$('#vMain').classList.remove('hide');$('#bRef').classList.remove('hide');
+ $('#ttl').firstChild.textContent=t.rosterOf(DATA&&DATA.name);document.title=t.rosterOf(DATA&&DATA.name);
+ $('#upd').textContent=DEMO?t.demoNote:`${t.updated} ${ago(DATA&&DATA.updated)}`;
+ let msg='';
+ if(state==='gone')msg=`<div class="banner"><b>${esc(t.stopped)}</b></div>`;
+ else if(state==='offline'&&DATA)msg=`<div class="banner"><b>${esc(t.offline)} ${esc(new Date(FETCHED).toLocaleString(lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</b></div>`;
+ const ch=changedDays();if(ch.length)msg+=`<div class="banner"><b>${esc(t.changed(ch.length))}</b><button class="btn sm" id="bSeen">${esc(t.ok)}</button></div>`;
+ $('#msg').innerHTML=msg;const bs=$('#bSeen');if(bs)bs.onclick=()=>{LS.set('seen',daySigs());render()};
+ if(DATA&&!LS.get('seen',null))LS.set('seen',daySigs()); // first visit: nothing is "changed"
+ $('#now').innerHTML=DATA?nowCard():'';
+ $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ $('#list').classList.toggle('hide',tab!=='list');$('#cal').classList.toggle('hide',tab!=='cal');
+ if(!DATA){$('#list').innerHTML=state==='gone'?'':`<div class="empty">…</div>`;return}
+ tab==='list'?renderList():renderCal()}
+$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+$('#bLink').onclick=()=>{const s=parseLink($('#inLink').value);if(!s){$('#setupErr').textContent=T().badLink;return}SRC=s;LS.set('src',SRC);DATA=null;LS.set('seen',null);refresh()};
+$('#aDemo').onclick=e=>{e.preventDefault();location.hash='demo';location.reload()};
+
+function settings(){const t=T();
+ $('#sheetIn').innerHTML=`<h2 style="margin-top:0">${esc(t.settings)}</h2>
+ <label>${esc(t.times)}</label><div class="seg" id="sTz"><button data-v="local">${esc(t.myTime)}</button><button data-v="utc">${esc(t.utc)}</button></div>
+ <label>${esc(t.lang)}</label><div class="seg" id="sLang"><button data-v="en">English</button><button data-v="de">Deutsch</button><button data-v="it">Italiano</button></div>
+ <p class="muted" style="font-size:14px">${esc(t.install)}</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${SRC||DEMO?`<button class="btn ghost" id="sForget">${esc(t.forget)}</button>`:''}<button class="btn" id="sClose">${esc(t.close)}</button></div>`;
+ const mark=()=>{$$('#sTz button').forEach(b=>b.classList.toggle('on',b.dataset.v===tzMode));$$('#sLang button').forEach(b=>b.classList.toggle('on',b.dataset.v===lang))};mark();
+ $$('#sTz button').forEach(b=>b.onclick=()=>{tzMode=b.dataset.v;LS.set('tz',tzMode);mark();render()});
+ $$('#sLang button').forEach(b=>b.onclick=()=>{lang=b.dataset.v;LS.set('lang',lang);settings();render()});
+ const f=$('#sForget');if(f)f.onclick=()=>{SRC=null;DATA=null;['src','data','seen','fetched'].forEach(k=>LS.set(k,null));$('#sheet').classList.remove('on');if(DEMO){location.hash='';location.reload()}else render()};
+ $('#sClose').onclick=()=>$('#sheet').classList.remove('on');$('#sheet').classList.add('on')}
+$('#bSet').onclick=settings;$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+
+let busy=false;
+async function refresh(){if(busy)return;busy=true;$('#bRef').classList.add('spin');try{await fetchRoster()}finally{busy=false;$('#bRef').classList.remove('spin');render()}}
+$('#bRef').onclick=refresh;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-FETCHED>60e3)refresh()});
+setInterval(()=>{if(!document.hidden)refresh()},5*60e3);
+setInterval(()=>{if(!document.hidden&&!busy)render()},60e3); // keep "right now" current
+render();refresh();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* ---------- example data (#demo) ---------- */
+function demoData(){const t0=new Date();t0.setUTCHours(0,0,0,0);const day=n=>t0.getTime()+n*864e5,iso=n=>new Date(day(n)).toISOString().slice(0,10),h=(n,hh,mm)=>day(n)+(hh*60+mm)*6e4;
+ const leg=(n,c,a,b,s,e)=>({kind:'flight',code:c,dep:a,arr:b,start:h(n,...s),end:h(n,...e)});
+ const fly=(n,rep,L)=>({date:iso(n),kind:'fly',code:'',allDay:false,planned:n>20,report:h(n,...rep),start:L[0].start,end:L[L.length-1].end+30*6e4,items:L});
+ const nowH=new Date().getUTCHours();
+ return{v:1,name:'Alex',base:'MXP',updated:Date.now()-42*6e4,to:iso(30),duties:[
+  fly(0,[Math.max(0,nowH-2),10],[leg(0,'FR1234','MXP','NAP',[Math.max(0,nowH-1),20],[nowH,50]),leg(0,'FR1235','NAP','MXP',[nowH+1,25],[nowH+2,55])]),
+  fly(1,[5,15],[leg(1,'FR10','MXP','STN',[6,0],[7,5]),leg(1,'FR11','STN','MXP',[7,40],[9,45]),leg(1,'FR22','MXP','PMO',[10,25],[12,10]),leg(1,'FR23','PMO','MXP',[12,45],[14,30])]),
+  {date:iso(2),kind:'hsby',code:'HSBY',allDay:false,report:h(2,4,0),start:h(2,4,0),end:h(2,16,0),dep:'MXP',items:[]},
+  {date:iso(3),kind:'off',code:'OFF',allDay:true,items:[]},{date:iso(4),kind:'off',code:'OFF',allDay:true,items:[]},
+  {date:iso(5),kind:'sim',code:'SIM',title:'Simulator',allDay:false,report:h(5,8,0),start:h(5,8,0),end:h(5,13,0),items:[]},
+  fly(6,[13,35],[leg(6,'FR5914','MXP','BER',[14,20],[15,50]),leg(6,'FR5915','BER','MXP',[16,25],[17,55])]),
+  ...[9,10,11,12,13].map(n=>({date:iso(n),kind:'leave',code:'A/L',allDay:true,items:[]})),
+  fly(15,[5,0],[leg(15,'FR300','MXP','BCN',[5,45],[7,25]),leg(15,'FR301','BCN','MXP',[8,0],[9,35])])]}}
+</script>
+</body>
+</html>
