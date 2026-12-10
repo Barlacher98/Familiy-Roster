@@ -16,7 +16,6 @@
 :root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mute:#66758a;--line:#e1e6ee;--chip:#eef2f7;--brand:#0c2440;--acc:#1f6fd1;--warn:#fff4dc;--warnInk:#7a4b00;
  --fly:#163a5f;--sby:#b26a00;--sim:#6a3fb0;--pos:#4a6a80;--leave:#1d7a46;--off:#9aa7b6}
 html[data-theme=dark]{--bg:#0b1118;--card:#151e29;--ink:#e8eef5;--mute:#93a3b6;--line:#243142;--chip:#1d2836;--warn:#3a2c10;--warnInk:#ffd68a;--fly:#2f6eaa;--off:#4c5a6b}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]){--bg:#0b1118;--card:#151e29;--ink:#e8eef5;--mute:#93a3b6;--line:#243142;--chip:#1d2836;--warn:#3a2c10;--warnInk:#ffd68a;--fly:#2f6eaa;--off:#4c5a6b}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 header{background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;display:flex;align-items:center;gap:10px}
@@ -51,6 +50,7 @@ main{max-width:640px;margin:0 auto;padding:12px 12px calc(env(safe-area-inset-bo
 .legs li{display:flex;gap:8px;padding:3px 0;border-top:1px dashed var(--line)}.legs li:first-child{border-top:0}
 .legs .tm{font-variant-numeric:tabular-nums;color:var(--mute);min-width:96px}
 .legs li.air{font-weight:700;color:var(--acc)}
+.trk{background:rgba(255,255,255,.2);color:#fff}.trkl{font-size:13px;font-weight:600;color:var(--acc);text-decoration:none;white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;color:#fff;vertical-align:1px}
 .k-fly .bar,.tag.k-fly,.c.k-fly{background:var(--fly)}.k-sby .bar,.k-hsby .bar,.k-asby .bar,.tag.k-sby,.c.k-sby{background:var(--sby)}
 .k-sim .bar,.tag.k-sim,.c.k-sim{background:var(--sim)}.k-pos .bar,.k-med .bar,.k-other .bar,.tag.k-pos,.tag.k-other,.c.k-pos,.c.k-other{background:var(--pos)}
@@ -109,7 +109,7 @@ label{font-size:14px;font-weight:600}
 'use strict';
 /* ---------- texts (English, German, Italian — chosen from the phone's language) ---------- */
 const TX={
- en:{instTitle:'Install the roster app',instTxt:'Keep it on your home screen and get it like any other app.',instIos:'In Safari, tap the Share button and choose “Add to Home Screen”.',instOther:'In your browser menu, choose “Install app” or “Add to Home screen”.',instBtn:'Install',dlApk:'Download Android app',welcome:'Welcome',setupTxt:'Tap the roster link you were sent, or paste it here. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
+ en:{track:'Track',instTitle:'Install the roster app',instTxt:'Keep it on your home screen and get it like any other app.',instIos:'In Safari, tap the Share button and choose “Add to Home Screen”.',instOther:'In your browser menu, choose “Install app” or “Add to Home screen”.',instBtn:'Install',dlApk:'Download Android app',welcome:'Welcome',setupTxt:'Tap the roster link you were sent, or paste it here. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
   rosterOf:n=>n?`${n}'s roster`:'Roster',updated:'Updated',never:'not yet',offline:'No connection — showing the copy from',stopped:'This roster is no longer shared.',badLink:'That doesn\'t look like a roster link.',
   changed:n=>`Roster changed: ${n} day${n===1?'':'s'} updated`,ok:'Got it',now:'Right now',inAir:'In the air',flying:'At work · flying',lands:'lands',departs:'departs',onGround:'On the ground in',dutyEnds:'Duty ends',
   standby:'On standby',standbyTxt:'Could be called out to fly',until:'until',free:'Free',dayOff:'Day off',leave:'On leave',working:'Working',later:'Working later today',checkIn:'check-in',home:'Back home about',
@@ -117,7 +117,7 @@ const TX={
   settings:'Settings',appearance:'Appearance',themes:{system:'Same as phone',light:'Light',dark:'Dark'},times:'Show times in',myTime:'My time',utc:'UTC',lang:'Language',forget:'Use a different link',install:'Tip: in the browser menu choose “Add to Home screen” to keep this as an app.',
   rosterTo:'Roster known until',kinds:{fly:'Flying',sby:'Standby',sim:'Training',pos:'Travel / other',leave:'Leave',off:'Off'},ago:{s:'just now',m:'min ago',h:'h ago',d:'days ago'},demoNote:'Example data',close:'Close',report:'Check-in',end:'End',
   getApp:'Family Roster app for Android',getAppTxt:'Opens straight to this roster. If it isn\'t installed yet, the download starts — install it, then tap the link you were sent again.',openApp:'Open in app',notNow:'Not now'},
- de:{instTitle:'Dienstplan-App installieren',instTxt:'Auf den Startbildschirm legen und wie eine normale App öffnen.',instIos:'In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.',instOther:'Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instBtn:'Installieren',dlApk:'Android-App herunterladen',welcome:'Willkommen',setupTxt:'Tippe auf den Dienstplan-Link, den du bekommen hast, oder füge ihn hier ein. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
+ de:{track:'Verfolgen',instTitle:'Dienstplan-App installieren',instTxt:'Auf den Startbildschirm legen und wie eine normale App öffnen.',instIos:'In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.',instOther:'Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instBtn:'Installieren',dlApk:'Android-App herunterladen',welcome:'Willkommen',setupTxt:'Tippe auf den Dienstplan-Link, den du bekommen hast, oder füge ihn hier ein. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
   rosterOf:n=>n?`Dienstplan von ${n}`:'Dienstplan',updated:'Aktualisiert',never:'noch nicht',offline:'Keine Verbindung — Stand vom',stopped:'Dieser Dienstplan wird nicht mehr geteilt.',badLink:'Das sieht nicht wie ein Dienstplan-Link aus.',
   changed:n=>`Dienstplan geändert: ${n} Tag${n===1?'':'e'} aktualisiert`,ok:'OK',now:'Gerade jetzt',inAir:'In der Luft',flying:'Im Dienst · fliegt',lands:'landet',departs:'Abflug',onGround:'Am Boden in',dutyEnds:'Dienstende',
   standby:'Bereitschaft',standbyTxt:'Kann zum Fliegen gerufen werden',until:'bis',free:'Frei',dayOff:'Freier Tag',leave:'Urlaub',working:'Im Dienst',later:'Heute später im Dienst',checkIn:'Dienstbeginn',home:'Wieder zu Hause ca.',
@@ -125,7 +125,7 @@ const TX={
   settings:'Einstellungen',appearance:'Darstellung',themes:{system:'Wie das Telefon',light:'Hell',dark:'Dunkel'},times:'Zeiten anzeigen in',myTime:'Meine Zeit',utc:'UTC',lang:'Sprache',forget:'Anderen Link verwenden',install:'Tipp: Im Browser-Menü „Zum Startbildschirm“ wählen, dann ist es wie eine App.',
   rosterTo:'Plan bekannt bis',kinds:{fly:'Fliegen',sby:'Bereitschaft',sim:'Training',pos:'Reise / Sonstiges',leave:'Urlaub',off:'Frei'},ago:{s:'gerade eben',m:'Min.',h:'Std.',d:'Tagen'},demoNote:'Beispieldaten',close:'Schließen',report:'Dienstbeginn',end:'Ende',
   getApp:'Family-Roster-App für Android',getAppTxt:'Öffnet direkt diesen Dienstplan. Ist sie noch nicht installiert, startet der Download — installieren und dann den erhaltenen Link nochmal antippen.',openApp:'In der App öffnen',notNow:'Nicht jetzt'},
- it:{instTitle:'Installa l’app dei turni',instTxt:'Mettila nella schermata Home e apri come una normale app.',instIos:'In Safari tocca Condividi e scegli “Aggiungi alla schermata Home”.',instOther:'Nel menu del browser scegli “Installa app” o “Aggiungi a schermata Home”.',instBtn:'Installa',dlApk:'Scarica l’app Android',welcome:'Benvenuto',setupTxt:'Tocca il link dei turni che hai ricevuto, oppure incollalo qui. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
+ it:{track:'Segui',instTitle:'Installa l’app dei turni',instTxt:'Mettila nella schermata Home e apri come una normale app.',instIos:'In Safari tocca Condividi e scegli “Aggiungi alla schermata Home”.',instOther:'Nel menu del browser scegli “Installa app” o “Aggiungi a schermata Home”.',instBtn:'Installa',dlApk:'Scarica l’app Android',welcome:'Benvenuto',setupTxt:'Tocca il link dei turni che hai ricevuto, oppure incollalo qui. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
   rosterOf:n=>n?`Turni di ${n}`:'Turni',updated:'Aggiornato',never:'non ancora',offline:'Nessuna connessione — copia del',stopped:'Questi turni non sono più condivisi.',badLink:'Non sembra un link dei turni.',
   changed:n=>`Turni cambiati: ${n} giorn${n===1?'o':'i'} aggiornat${n===1?'o':'i'}`,ok:'Ok',now:'Adesso',inAir:'In volo',flying:'In servizio · vola',lands:'atterra',departs:'parte',onGround:'A terra a',dutyEnds:'Fine servizio',
   standby:'In riserva',standbyTxt:'Può essere chiamato a volare',until:'fino alle',free:'Libero',dayOff:'Giorno libero',leave:'In ferie',working:'In servizio',later:'In servizio più tardi oggi',checkIn:'presentazione',home:'A casa verso le',
@@ -137,7 +137,12 @@ let theme=null;const LS={get:(k,d)=>{try{const v=localStorage.getItem('fr.'+k);r
 let lang=LS.get('lang',null)||((navigator.language||'en').slice(0,2) in TX?(navigator.language||'en').slice(0,2):'en');
 const T=()=>TX[lang];
 theme=LS.get('theme','system');
-function applyTheme(){document.documentElement.dataset.theme=theme==='system'?'':theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=(theme==='dark'||(theme==='system'&&matchMedia('(prefers-color-scheme:dark)').matches))?'#0b1118':'#0c2440'}
+let sysDark=null; // set by the Android app (its web view can't see the phone's setting itself)
+const phoneDark=()=>sysDark!=null?sysDark:matchMedia('(prefers-color-scheme:dark)').matches;
+function applyTheme(){const dark=theme==='dark'||(theme==='system'&&phoneDark());document.documentElement.dataset.theme=dark?'dark':'light';
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0b1118':'#0c2440'}
+window.__setSysDark=d=>{sysDark=!!d;applyTheme()};
+{const q=/FamilyRosterApp\/[\d.]+ (dark|light)/.exec(navigator.userAgent);if(q)sysDark=q[1]==='dark'}
 applyTheme();matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>{if(theme==='system')applyTheme()});
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -197,6 +202,8 @@ function ago(ms){if(!ms)return T().never;const s=(Date.now()-ms)/1e3,a=T().ago;
 /* ---------- duties ---------- */
 const KIND=k=>k==='fly'?'fly':/sby/.test(k||'')?'sby':k==='sim'?'sim':k==='leave'?'leave':k==='off'?'off':'pos';
 const duties=()=>(DATA&&DATA.duties||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)||((a.report??a.start??0)-(b.report??b.start??0)));
+const fr24=c=>{c=String(c||'').replace(/\s+/g,'').toLowerCase();return /^[a-z0-9]{2}\d{1,4}[a-z]?$/.test(c)?'https://www.flightradar24.com/data/flights/'+c:''};
+const trackBtn=(l,cls)=>{const u=fr24(l.code);return u?`<a class="${cls||'btn sm'}" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">${esc(T().track)} ${esc(l.code.replace(/\s+/g,''))}</a>`:''};
 const legs=d=>(d.items||[]).filter(i=>(i.kind==='flight'||i.kind==='pos')&&i.dep&&i.arr);
 const dS=d=>d.report??d.start,dE=d=>d.end??(d.start!=null?d.start+36e5:null);
 function dTitle(d){const L=legs(d);
@@ -215,9 +222,10 @@ function nowCard(){const t=T(),now=Date.now(),today=isoToday(),D=duties();
  const cur=D.find(d=>!d.allDay&&dS(d)!=null&&dS(d)<=now&&now<=dE(d));
  const todayAll=D.find(d=>d.date===today&&d.allDay);
  const nxt=D.find(d=>!d.allDay&&dS(d)!=null&&dS(d)>now&&(!cur||d!==cur));
- let k='free',lab=t.now,big=t.free,sub='',pct=null;
+ let k='free',lab=t.now,big=t.free,sub='',pct=null,trk='';
  if(cur){k=KIND(cur.kind);const L=legs(cur);pct=Math.min(100,Math.max(0,(now-dS(cur))/(dE(cur)-dS(cur))*100));
   if(cur.kind==='fly'&&L.length){const air=L.find(l=>l.start<=now&&now<=l.end),prev=L.filter(l=>l.end!=null&&l.end<now).pop(),nl=L.find(l=>l.start>now),last=L[L.length-1];
+   const tl=air||(nl&&nl.start-now<2*36e5?nl:null);if(tl)trk=trackBtn(tl,'btn sm trk');
    if(air){lab=t.inAir;big=`${city(air.dep)} → ${city(air.arr)}`;sub=`${t.lands} ${fmtT(air.end)}`}
    else if(nl){lab=t.flying;big=`${t.onGround} ${city(prev?prev.arr:nl.dep)}`;sub=`${t.departs} ${fmtT(nl.start)} → ${city(nl.arr)}`}
    else{lab=t.flying;big=`${t.onGround} ${city(last.arr)}`;sub=`${t.dutyEnds} ${fmtT(dE(cur))}`}
@@ -225,8 +233,8 @@ function nowCard(){const t=T(),now=Date.now(),today=isoToday(),D=duties();
   else if(/sby/.test(cur.kind)){lab=t.now;big=t.standby;sub=`${t.until} ${fmtT(dE(cur))} · ${t.standbyTxt}`}
   else{lab=t.working;big=dTitle(cur);sub=`${t.until} ${fmtT(dE(cur))}`}}
  else if(todayAll){k=KIND(todayAll.kind);big=todayAll.kind==='leave'?t.leave:t.dayOff}
- else{const later=D.find(d=>d.date===today&&!d.allDay&&dS(d)>now);if(later){k=KIND(later.kind);big=t.later;sub=`${t.checkIn} ${fmtT(dS(later))} · ${dTitle(later)}`}}
- let h=`<div class="card now k-${k}"><div class="lab">${esc(lab)}</div><div class="big">${esc(big)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}${pct!=null?`<div class="prog"><i style="width:${pct.toFixed(0)}%"></i></div>`:''}</div>`;
+ else{const later=D.find(d=>d.date===today&&!d.allDay&&dS(d)>now);if(later){k=KIND(later.kind);big=t.later;sub=`${t.checkIn} ${fmtT(dS(later))} · ${dTitle(later)}`;const f=legs(later).find(l=>l.kind==='flight');if(f&&f.start-now<2*36e5)trk=trackBtn(f,'btn sm trk')}}
+ let h=`<div class="card now k-${k}"><div class="lab">${esc(lab)}</div><div class="big">${esc(big)}</div>${sub?`<div class="sub">${esc(sub)}</div>`:''}${pct!=null?`<div class="prog"><i style="width:${pct.toFixed(0)}%"></i></div>`:''}${trk?`<div style="margin-top:12px">${trk}</div>`:''}</div>`;
  if(nxt&&!(cur===undefined&&nxt.date===today&&!todayAll&&big===t.later)){const dd=dayDiff(today,nxt.date);
   h+=`<div class="card next k-${KIND(nxt.kind)}"><div class="bar" style="align-self:stretch"></div><div><div class="when">${esc(t.next)} · ${esc(t.inD(dd))}</div><div class="t" style="font-weight:700">${esc(dTitle(nxt))}</div><div class="muted">${esc(fmtDay(nxt.date,{weekday:'short',day:'numeric',month:'short'}))} · ${esc(t.checkIn)} ${fmtT(dS(nxt))}</div></div></div>`}
  return h}
@@ -235,7 +243,7 @@ function nowCard(){const t=T(),now=Date.now(),today=isoToday(),D=duties();
 let span=LS.get('span',21);
 function dutyHtml(d,ch){const t=T(),k=KIND(d.kind),L=legs(d),now=Date.now();
  let body='';
- if(L.length)body=`<ul class="legs">${L.map(l=>`<li class="${l.start<=now&&now<=l.end?'air':''}"><span class="tm">${fmtT(l.start)}–${fmtT(l.end)}</span><span>${esc(city(l.dep))} → ${esc(city(l.arr))}${l.kind==='pos'?' 🚌':''}</span></li>`).join('')}</ul>`;
+ if(L.length)body=`<ul class="legs">${L.map(l=>`<li class="${l.start<=now&&now<=l.end?'air':''}"><span class="tm">${fmtT(l.start)}–${fmtT(l.end)}</span><span style="flex:1">${esc(city(l.dep))} → ${esc(city(l.arr))}${l.kind==='pos'?' 🚌':''}</span>${l.kind==='flight'&&l.end>now-36e5&&l.start-now<864e5&&fr24(l.code)?`<a href="${fr24(l.code)}" target="_blank" rel="noopener" class="trkl">${esc(T().track)}</a>`:''}</li>`).join('')}</ul>`;
  const tm=d.allDay?'':`${esc(t.report)} ${fmtT(dS(d))}${d.end!=null?` · ${esc(t.end)} ${fmtT(d.end)}`:''}`;
  return`<div class="duty k-${k}${d.planned?' planned':''}${ch?' changed':''}"><div class="bar"></div><div style="flex:1;min-width:0"><div class="t">${esc(dTitle(d))} <span class="tag k-${k}">${esc(t.kinds[k])}</span></div>${tm?`<div class="m">${tm}${L.length?' · '+esc(t.sectors(L.filter(l=>l.kind==='flight').length)):''}</div>`:''}${d.planned?`<div class="m">${esc(t.planned)}</div>`:''}${body}</div></div>`}
 function renderList(){const t=T(),today=isoToday(),D=duties(),ch=new Set(changedDays()),until=addDays(today,span);
@@ -272,7 +280,7 @@ let dpEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dpEvt=e;render()});
 window.addEventListener('appinstalled',()=>{dpEvt=null;render()});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const WEB_VER='4';
+const WEB_VER='5';
 function verText(){const m=navigator.userAgent.match(/FamilyRosterApp\/([\d.]+)/);return 'Family Roster '+(m?'Android '+m[1]+' · ':'')+'web '+WEB_VER}
 function render(){texts();const t=T();
  if(!SRC&&!DEMO){$('#vSetup').classList.remove('hide');$('#vMain').classList.add('hide');$('#ttl').firstChild.textContent=t.rosterOf('');$('#upd').textContent='';$('#bRef').classList.add('hide');return}

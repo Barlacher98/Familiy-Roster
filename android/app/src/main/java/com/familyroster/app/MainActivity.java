@@ -3,6 +3,7 @@ package com.familyroster.app;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -36,7 +37,7 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             vn = "1";
         }
-        s.setUserAgentString(s.getUserAgentString() + " FamilyRosterApp/" + vn);
+        s.setUserAgentString(s.getUserAgentString() + " FamilyRosterApp/" + vn + (isDark() ? " dark" : " light"));
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -54,6 +55,11 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                sendTheme();
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
                     view.loadDataWithBaseURL(null, "<html><body style='font:18px sans-serif;padding:40px 24px;text-align:center;color:#14202e'>"
@@ -65,6 +71,21 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         web.loadUrl(siteUrl(getIntent().getData()));
+    }
+
+    /** The phone's light/dark setting (the web view itself only sees this app's light theme). */
+    boolean isDark() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    void sendTheme() {
+        if (web != null) web.evaluateJavascript("window.__setSysDark&&__setSysDark(" + isDark() + ")", null);
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        sendTheme();
     }
 
     @Override
