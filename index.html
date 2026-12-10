@@ -100,6 +100,7 @@ label{font-size:14px;font-weight:600}
   <div class="tabs"><button data-tab="list" class="on" data-t="upcoming"></button><button data-tab="cal" data-t="month"></button></div>
   <div id="list"></div>
   <div id="cal" class="hide"></div>
+  <p id="fVer" class="muted center" style="font-size:12px;margin:24px 0 4px"></p>
  </section>
 </main>
 <div class="sheet" id="sheet"><div id="sheetIn"></div></div>
@@ -271,6 +272,8 @@ let dpEvt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dpEvt=e;render()});
 window.addEventListener('appinstalled',()=>{dpEvt=null;render()});
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const WEB_VER='4';
+function verText(){const m=navigator.userAgent.match(/FamilyRosterApp\/([\d.]+)/);return 'Family Roster '+(m?'Android '+m[1]+' · ':'')+'web '+WEB_VER}
 function render(){texts();const t=T();
  if(!SRC&&!DEMO){$('#vSetup').classList.remove('hide');$('#vMain').classList.add('hide');$('#ttl').firstChild.textContent=t.rosterOf('');$('#upd').textContent='';$('#bRef').classList.add('hide');return}
  $('#vSetup').classList.add('hide');$('#vMain').classList.remove('hide');$('#bRef').classList.remove('hide');
@@ -315,6 +318,7 @@ function settings(){const t=T();
  $$('#sLang button').forEach(b=>b.onclick=()=>{lang=b.dataset.v;LS.set('lang',lang);settings();render()});
  const f=$('#sForget');if(f)f.onclick=()=>{SRC=null;DATA=null;['src','data','seen','fetched'].forEach(k=>LS.set(k,null));$('#sheet').classList.remove('on');if(DEMO){location.hash='';location.reload()}else render()};
  $('#sClose').onclick=()=>$('#sheet').classList.remove('on');$('#sheet').classList.add('on')}
+$('#fVer').textContent=verText();
 $('#bSet').onclick=settings;$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
 
 let busy=false;
