@@ -108,7 +108,7 @@ label{font-size:14px;font-weight:600}
 'use strict';
 /* ---------- texts (English, German, Italian — chosen from the phone's language) ---------- */
 const TX={
- en:{welcome:'Welcome',setupTxt:'Tap the roster link you were sent, or paste it here. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
+ en:{instTitle:'Install the roster app',instTxt:'Keep it on your home screen and get it like any other app.',instIos:'In Safari, tap the Share button and choose “Add to Home Screen”.',instOther:'In your browser menu, choose “Install app” or “Add to Home screen”.',instBtn:'Install',dlApk:'Download Android app',welcome:'Welcome',setupTxt:'Tap the roster link you were sent, or paste it here. You only need to do this once.',open:'Open roster',demo:'See an example first',upcoming:'Upcoming',month:'Month',
   rosterOf:n=>n?`${n}'s roster`:'Roster',updated:'Updated',never:'not yet',offline:'No connection — showing the copy from',stopped:'This roster is no longer shared.',badLink:'That doesn\'t look like a roster link.',
   changed:n=>`Roster changed: ${n} day${n===1?'':'s'} updated`,ok:'Got it',now:'Right now',inAir:'In the air',flying:'At work · flying',lands:'lands',departs:'departs',onGround:'On the ground in',dutyEnds:'Duty ends',
   standby:'On standby',standbyTxt:'Could be called out to fly',until:'until',free:'Free',dayOff:'Day off',leave:'On leave',working:'Working',later:'Working later today',checkIn:'check-in',home:'Back home about',
@@ -116,7 +116,7 @@ const TX={
   settings:'Settings',appearance:'Appearance',themes:{system:'Same as phone',light:'Light',dark:'Dark'},times:'Show times in',myTime:'My time',utc:'UTC',lang:'Language',forget:'Use a different link',install:'Tip: in the browser menu choose “Add to Home screen” to keep this as an app.',
   rosterTo:'Roster known until',kinds:{fly:'Flying',sby:'Standby',sim:'Training',pos:'Travel / other',leave:'Leave',off:'Off'},ago:{s:'just now',m:'min ago',h:'h ago',d:'days ago'},demoNote:'Example data',close:'Close',report:'Check-in',end:'End',
   getApp:'Family Roster app for Android',getAppTxt:'Opens straight to this roster. If it isn\'t installed yet, the download starts — install it, then tap the link you were sent again.',openApp:'Open in app',notNow:'Not now'},
- de:{welcome:'Willkommen',setupTxt:'Tippe auf den Dienstplan-Link, den du bekommen hast, oder füge ihn hier ein. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
+ de:{instTitle:'Dienstplan-App installieren',instTxt:'Auf den Startbildschirm legen und wie eine normale App öffnen.',instIos:'In Safari auf „Teilen“ tippen und „Zum Home-Bildschirm“ wählen.',instOther:'Im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.',instBtn:'Installieren',dlApk:'Android-App herunterladen',welcome:'Willkommen',setupTxt:'Tippe auf den Dienstplan-Link, den du bekommen hast, oder füge ihn hier ein. Das ist nur einmal nötig.',open:'Dienstplan öffnen',demo:'Erst ein Beispiel ansehen',upcoming:'Demnächst',month:'Monat',
   rosterOf:n=>n?`Dienstplan von ${n}`:'Dienstplan',updated:'Aktualisiert',never:'noch nicht',offline:'Keine Verbindung — Stand vom',stopped:'Dieser Dienstplan wird nicht mehr geteilt.',badLink:'Das sieht nicht wie ein Dienstplan-Link aus.',
   changed:n=>`Dienstplan geändert: ${n} Tag${n===1?'':'e'} aktualisiert`,ok:'OK',now:'Gerade jetzt',inAir:'In der Luft',flying:'Im Dienst · fliegt',lands:'landet',departs:'Abflug',onGround:'Am Boden in',dutyEnds:'Dienstende',
   standby:'Bereitschaft',standbyTxt:'Kann zum Fliegen gerufen werden',until:'bis',free:'Frei',dayOff:'Freier Tag',leave:'Urlaub',working:'Im Dienst',later:'Heute später im Dienst',checkIn:'Dienstbeginn',home:'Wieder zu Hause ca.',
@@ -124,7 +124,7 @@ const TX={
   settings:'Einstellungen',appearance:'Darstellung',themes:{system:'Wie das Telefon',light:'Hell',dark:'Dunkel'},times:'Zeiten anzeigen in',myTime:'Meine Zeit',utc:'UTC',lang:'Sprache',forget:'Anderen Link verwenden',install:'Tipp: Im Browser-Menü „Zum Startbildschirm“ wählen, dann ist es wie eine App.',
   rosterTo:'Plan bekannt bis',kinds:{fly:'Fliegen',sby:'Bereitschaft',sim:'Training',pos:'Reise / Sonstiges',leave:'Urlaub',off:'Frei'},ago:{s:'gerade eben',m:'Min.',h:'Std.',d:'Tagen'},demoNote:'Beispieldaten',close:'Schließen',report:'Dienstbeginn',end:'Ende',
   getApp:'Family-Roster-App für Android',getAppTxt:'Öffnet direkt diesen Dienstplan. Ist sie noch nicht installiert, startet der Download — installieren und dann den erhaltenen Link nochmal antippen.',openApp:'In der App öffnen',notNow:'Nicht jetzt'},
- it:{welcome:'Benvenuto',setupTxt:'Tocca il link dei turni che hai ricevuto, oppure incollalo qui. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
+ it:{instTitle:'Installa l’app dei turni',instTxt:'Mettila nella schermata Home e apri come una normale app.',instIos:'In Safari tocca Condividi e scegli “Aggiungi alla schermata Home”.',instOther:'Nel menu del browser scegli “Installa app” o “Aggiungi a schermata Home”.',instBtn:'Installa',dlApk:'Scarica l’app Android',welcome:'Benvenuto',setupTxt:'Tocca il link dei turni che hai ricevuto, oppure incollalo qui. Serve solo una volta.',open:'Apri turni',demo:'Vedi prima un esempio',upcoming:'Prossimi',month:'Mese',
   rosterOf:n=>n?`Turni di ${n}`:'Turni',updated:'Aggiornato',never:'non ancora',offline:'Nessuna connessione — copia del',stopped:'Questi turni non sono più condivisi.',badLink:'Non sembra un link dei turni.',
   changed:n=>`Turni cambiati: ${n} giorn${n===1?'o':'i'} aggiornat${n===1?'o':'i'}`,ok:'Ok',now:'Adesso',inAir:'In volo',flying:'In servizio · vola',lands:'atterra',departs:'parte',onGround:'A terra a',dutyEnds:'Fine servizio',
   standby:'In riserva',standbyTxt:'Può essere chiamato a volare',until:'fino alle',free:'Libero',dayOff:'Giorno libero',leave:'In ferie',working:'In servizio',later:'In servizio più tardi oggi',checkIn:'presentazione',home:'A casa verso le',
@@ -267,6 +267,10 @@ function renderCal(){const t=T(),today=isoToday();if(!calM)calM=today.slice(0,7)
 /* ---------- screens ---------- */
 let tab='list';
 function texts(){document.documentElement.lang=lang;$$('[data-t]').forEach(e=>{const v=T()[e.dataset.t];if(typeof v==='string')e.textContent=v})}
+let dpEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dpEvt=e;render()});
+window.addEventListener('appinstalled',()=>{dpEvt=null;render()});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function render(){texts();const t=T();
  if(!SRC&&!DEMO){$('#vSetup').classList.remove('hide');$('#vMain').classList.add('hide');$('#ttl').firstChild.textContent=t.rosterOf('');$('#upd').textContent='';$('#bRef').classList.add('hide');return}
  $('#vSetup').classList.add('hide');$('#vMain').classList.remove('hide');$('#bRef').classList.remove('hide');
@@ -279,8 +283,15 @@ function render(){texts();const t=T();
  if(ANDROID&&!IN_APP&&!DEMO&&SRC&&!LS.get('noApp',false)){
   const q=SRC.r?'r='+SRC.r:`g=${SRC.g}&u=${SRC.u||''}`;
   const intent=`intent://open?${q}#Intent;scheme=familyroster;package=${PKG};S.browser_fallback_url=${encodeURIComponent(APK)};end`;
-  msg+=`<div class="card" style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div style="flex:1"><b>${esc(t.getApp)}</b><div class="muted" style="font-size:13px">${esc(t.getAppTxt)}</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn sm" href="${intent}" style="text-decoration:none">${esc(t.openApp)}</a><button class="btn ghost sm" id="bNoApp">${esc(t.notNow)}</button></div></div></div>`}
- $('#msg').innerHTML=msg;const na=$('#bNoApp');if(na)na.onclick=()=>{LS.set('noApp',true);render()};const bs=$('#bSeen');if(bs)bs.onclick=()=>{LS.set('seen',daySigs());render()};
+  msg+=`<div class="card" style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div style="flex:1"><b>${esc(t.getApp)}</b><div class="muted" style="font-size:13px">${esc(t.getAppTxt)}</div><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><a class="btn sm" href="${intent}" style="text-decoration:none">${esc(t.openApp)}</a><a class="btn ghost sm" href="${APK}" style="text-decoration:none">${esc(t.dlApk)}</a><button class="btn ghost sm" id="bNoApp">${esc(t.notNow)}</button></div></div></div>`}
+ if(!ANDROID&&!IN_APP&&!DEMO&&SRC&&!isStandalone()&&!LS.get('noInstall',false)){
+  let body;
+  if(dpEvt)body=`<button class="btn sm" id="bInst">${esc(t.instBtn)}</button>`;
+  else body=`<span class="muted" style="font-size:13px">${esc(/iPhone|iPad|iPod/.test(navigator.userAgent)?t.instIos:t.instOther)}</span>`;
+  msg+=`<div class="card" style="display:flex;gap:12px;align-items:center"><img src="icon-192.png" alt="" style="width:44px;height:44px;border-radius:11px"><div style="flex:1"><b>${esc(t.instTitle)}</b><div class="muted" style="font-size:13px;margin:2px 0 8px">${esc(t.instTxt)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${body}<button class="btn ghost sm" id="bNoInst">${esc(t.notNow)}</button></div></div></div>`}
+ $('#msg').innerHTML=msg;const na=$('#bNoApp');if(na)na.onclick=()=>{LS.set('noApp',true);render()};
+ const ni=$('#bNoInst');if(ni)ni.onclick=()=>{LS.set('noInstall',true);render()};
+ const bi=$('#bInst');if(bi)bi.onclick=async()=>{if(!dpEvt)return;dpEvt.prompt();try{await dpEvt.userChoice}catch(e){}dpEvt=null;render()};const bs=$('#bSeen');if(bs)bs.onclick=()=>{LS.set('seen',daySigs());render()};
  if(DATA&&!LS.get('seen',null))LS.set('seen',daySigs()); // first visit: nothing is "changed"
  $('#now').innerHTML=DATA?nowCard():'';
  $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
